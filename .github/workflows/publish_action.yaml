@@ -1,0 +1,25 @@
+name: Publish to Comfy registry
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: astral-sh/setup-uv@v5
+      - run: pnpm install --frozen-lockfile
+      - run: uv sync --locked --group dev
+      - run: pnpm test
+      - run: git add pyproject.toml package.json frontend/src/index.ts uv.lock
+      - uses: Comfy-Org/publish-node-action@1.0.1
+        with:
+          registry_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}

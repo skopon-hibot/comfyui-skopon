@@ -1,0 +1,48 @@
+[project]
+name = "comfyui-skopon"
+description = "Skopon workflow nodes: Start, Unpack, JSON Get, Get Package Item"
+version = "1.0.0"
+requires-python = ">=3.12"
+readme = "README.md"
+license = { file = "LICENSE" }
+
+[dependency-groups]
+dev = [
+  "bump-my-version>=1.2.2",
+  "pytest>=8.4.2",
+]
+
+[project.urls]
+Repository = "https://github.com/your-username/comfyui-skopon"
+
+[tool.comfy]
+PublisherId = "your-username"
+DisplayName = "Skopon"
+Icon = "https://raw.githubusercontent.com/your-username/comfyui-skopon/main/assets/icon.svg"
+requires-comfyui = ">=0.3.0"
+includes = ['dist']
+
+[tool.bumpversion]
+current_version = "1.0.0"
+parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
+serialize = ["{major}.{minor}.{patch}"]
+commit = false
+tag = false
+tag_name = "v{new_version}"
+tag_message = "Release version {new_version}"
+message = "chore: bump version to {new_version} [skip ci]"
+
+[[tool.bumpversion.files]]
+filename = "pyproject.toml"
+search = 'version = "{current_version}"'
+replace = 'version = "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "package.json"
+search = '"version": "{current_version}"'
+replace = '"version": "{new_version}"'
+
+[[tool.bumpversion.files]]
+filename = "frontend/src/index.ts"
+search = 'Skopon {current_version}'
+replace = 'Skopon {new_version}'
